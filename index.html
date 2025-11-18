@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vehicle Maintenance Management</title>
+
+  <!-- Link external CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="container">
+    <h1>Vehicle Maintenance Management System</h1>
+
+    <div class="grid">
+      <!-- Left: Form + Dashboard -->
+      <div>
+        <div class="form-card">
+          <h2 style="margin:0 0 8px">Add / Update Vehicle</h2>
+
+          <label>Car Model</label>
+          <input id="carModel" placeholder="e.g. Honda City" />
+
+          <div class="row">
+            <div class="col">
+              <label>KM Driven (current)</label>
+              <input id="kmDriven" type="number" placeholder="e.g. 32000" />
+            </div>
+            <div class="col">
+              <label>Last Service Date</label>
+              <input id="lastService" type="date" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col">
+              <label>Last Oil Change Date</label>
+              <input id="lastOil" type="date" />
+            </div>
+            <div class="col">
+              <label>Last Tire Rotation KM</label>
+              <input id="lastTireKM" type="number" placeholder="e.g. 28000" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col">
+              <label>Last Tire Rotation Date</label>
+              <input id="lastTireDate" type="date" />
+            </div>
+            <div class="col">
+              <label>Battery Last Check Date</label>
+              <input id="batteryDate" type="date" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col">
+              <label>Insurance Expiry Date</label>
+              <input id="insuranceDate" type="date" />
+            </div>
+            <div class="col">
+              <label>PUC (Pollution) Date</label>
+              <input id="pucDate" type="date" />
+            </div>
+          </div>
+
+          <div class="actions">
+            <button onclick="calculateAll()">Calculate Reminders</button>
+            <button class="btn-ghost" onclick="saveToLocal()">Save</button>
+            <button class="btn-ghost" onclick="clearForm()">Clear</button>
+          </div>
+
+          <p class="small" style="margin-top:10px">
+            Notes: General service every <strong>6 months</strong>,
+            oil change every <strong>12 months</strong>, tire rotation every <strong>8000 KM</strong>,
+            battery check every <strong>24 months</strong>.
+          </p>
+        </div>
+
+        <div class="dashboard" id="dashboard"></div>
+      </div>
+
+      <!-- Right Sidebar -->
+      <div>
+        <div class="sidebar-card">
+          <h3 style="margin-top:0">Saved Vehicles</h3>
+          <div id="savedList" class="list"></div>
+
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button onclick="loadAll()">Load All</button>
+            <button class="btn-ghost" onclick="exportData()">Export JSON</button>
+          </div>
+        </div>
+
+        <div class="sidebar-card" style="margin-top:14px">
+          <h3 style="margin-top:0">How to use</h3>
+          <ol style="padding-left:18px">
+            <li>Enter vehicle details and dates.</li>
+            <li>Click <strong>Calculate Reminders</strong>.</li>
+            <li>Save the record for later using <strong>Save</strong>.</li>
+            <li>Load saved vehicles from the right panel.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <footer>Built with plain HTML / CSS / JavaScript • Local storage for quick demo</footer>
+  </div>
+
+  <!-- Link external JS -->
+  <script src="script.js"></script>
+</body>
+</html>
